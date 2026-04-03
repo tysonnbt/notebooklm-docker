@@ -1,0 +1,13 @@
+services:
+  notebooklm-mcp:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - notebooklm-auth:/home/nlmuser/.notebooklm-mcp-cli
+    environment:
+      - NOTEBOOKLM_HL=en
+    restart: unless-stopped
+
+volumes:
+  notebooklm-auth:
